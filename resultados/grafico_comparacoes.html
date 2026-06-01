@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparação de Buscas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f4f4f9; color: #333; }
+        .chart-container { width: 80%; margin: 40px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Gráfico de Comparações (Escala Logarítmica)</h1>
+    <p>Comparação da quantidade de comparações feitas pelos três métodos (Sequencial, Binária e Árvore) ao buscar o elemento no FIM do vetor/árvore.</p>
+    
+    <div class="chart-container">
+        <canvas id="graficoComparacoes"></canvas>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('graficoComparacoes').getContext('2d');
+        const graficoComparacoes = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['100 (Ord)', '100 (Emb)', '1M (Ord)', '1M (Emb)', '1B (Emb)'],
+                datasets: [
+                    {
+                        label: 'Busca Sequencial',
+                        data: [100, 100, 1000000, 1000000, 1000000000],
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)'
+                    },
+                    {
+                        label: 'Busca Binária',
+                        data: [7, 7, 20, 20, 30],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)'
+                    },
+                    {
+                        label: 'Árvore (BST)',
+                        data: [100, 7, 1000000, 30, 30],
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        title: { display: true, text: 'Número de Comparações (Log)' }
+                    }
+                },
+                plugins: {
+                    title: { display: true, text: 'Comparações no Pior Caso (Busca de valor no Fim)' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

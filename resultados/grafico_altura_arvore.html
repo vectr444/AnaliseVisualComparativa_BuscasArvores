@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altura da Árvore</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f4f4f9; color: #333; }
+        .chart-container { width: 80%; margin: 40px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Gráfico de Altura da Árvore Binária de Busca</h1>
+    <p>Comparação da altura da árvore quando os dados são inseridos ordenados vs embaralhados.</p>
+    
+    <div class="chart-container">
+        <canvas id="graficoAltura"></canvas>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('graficoAltura').getContext('2d');
+        const graficoAltura = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['100 Elementos', '1 Milhão de Elementos', '1 Bilhão de Elementos'],
+                datasets: [
+                    {
+                        label: 'Dados Ordenados (Degenerada)',
+                        data: [100, 1000000, 1000000000],
+                        backgroundColor: 'rgba(255, 159, 64, 0.7)'
+                    },
+                    {
+                        label: 'Dados Embaralhados (Balanceada aprox.)',
+                        data: [10, 30, 42],
+                        backgroundColor: 'rgba(153, 102, 255, 0.7)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        title: { display: true, text: 'Altura da Árvore (Log)' }
+                    }
+                },
+                plugins: {
+                    title: { display: true, text: 'Impacto da Ordem de Inserção na Altura da Árvore' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
